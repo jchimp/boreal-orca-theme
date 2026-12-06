@@ -14,6 +14,7 @@
     "--accent-foreground": "#d8dee9",
     "--border": "#21212160",
     "--input": "#ffffff10",
+    "--ring": "#ebcb8b",
     "--sidebar": "#212121",
     "--sidebar-foreground": "#86888b",
     "--sidebar-border": "#21212160",

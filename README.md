@@ -86,7 +86,9 @@ The build stops and writes nothing if:
   colors (status bar, activity bar, minimap) have no Orca equivalent.
 - **Editor colors from shared tokens.** In Orca's editor, the cursor uses `--ring` (the focus
   ring color), the current-line highlight uses `--accent` (the hover fill), and line numbers use
-  `--muted-foreground`.
+  `--muted-foreground`. To keep the VS Code cursor, `--ring` comes from `editorCursor.foreground`,
+  so focus rings take the cursor color too: teal `#8fbcbb` in Boreal and Boreal Darker, yellow
+  `#ebcb8b` in Boreal Wave.
 
 ## Credits
 

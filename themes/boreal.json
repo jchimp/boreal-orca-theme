@@ -17,7 +17,7 @@
     "--accent": "#434c5e",
     "--accent-foreground": "#d8dee9",
     "--border": "#3b4252",
-    "--ring": "#5e687b",
+    "--ring": "#8fbcbb",
     "--sidebar": "#353b47",
     "--sidebar-foreground": "#e5e9f0",
     "--worktree-sidebar-active": "#404654",

@@ -21,7 +21,9 @@ export const APP_TOKEN_SOURCES: Readonly<Record<string, readonly string[]>> = {
   '--accent-foreground': ['list.hoverForeground'],
   '--border': ['panel.border', 'editorGroup.border', 'widget.border', 'contrastBorder'],
   '--input': ['input.border'],
-  '--ring': ['focusBorder'],
+  // Change: cursor first. Orca paints the editor cursor with --ring, so the VS Code cursor color
+  // wins over focusBorder. Focus rings follow it.
+  '--ring': ['editorCursor.foreground', 'focusBorder'],
   '--chart-1': ['charts.blue'],
   '--chart-2': ['charts.green'],
   '--chart-3': ['charts.yellow'],

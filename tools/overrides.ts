@@ -38,20 +38,10 @@ export const APP_OVERRIDES: Readonly<Record<string, Readonly<Record<string, Fix>
       value: '#c16b74',
       was: '#bf616a',
       why: 'deleted file names are 2.75:1 on the sidebar; need 3:1 (8% toward the text color)'
-    },
-    '--ring': {
-      value: '#5e687b',
-      was: '#4c566a',
-      why: 'focus ring is 1.5:1 on the sidebar; needs 2:1 (13% toward the text color)'
     }
   },
   'boreal-darker': {
-    ...BOREAL_COMMON,
-    '--ring': {
-      value: '#596275',
-      was: '#4c566a',
-      why: 'focus ring is 1.7:1 on the sidebar; needs 2:1 (9% toward the text color)'
-    }
+    ...BOREAL_COMMON
   },
   'boreal-wave': {
     '--muted-foreground': {
