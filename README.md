@@ -1,8 +1,8 @@
 # Boreal for Orca
 
 Nord UI colors with VS Code Dark+ syntax highlighting (green comments, yellow functions, teal
-types), as a theme plugin for [Orca](https://github.com/stablyai/orca). It is a port of the Boreal
-VS Code theme (`jchimp.boreal`).
+types), as a theme plugin for [Orca](https://github.com/stablyai/orca). It is a port of the **Boreal
+VS Code theme** ([jchimp/boreal-vscode-theme](https://github.com/jchimp/boreal-vscode-theme)).
 
 | Theme | Editor background | UI source |
 |---|---|---|
