@@ -26,10 +26,10 @@ Pick one:
 
   To remove it: `orca plugin dev unload .`
 
-- **From GitHub** (after the repository is public with a `vX.Y.Z` tag):
+- **From GitHub** (needs a `vX.Y.Z` release tag):
 
   ```sh
-  orca plugin install <owner>/<repo>
+  orca plugin install jchimp/boreal-orca-theme
   ```
 
 Do not use `orca plugin install .` on a working copy. A folder install copies everything,
