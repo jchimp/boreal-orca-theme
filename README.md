@@ -1,0 +1,104 @@
+# Boreal for Orca
+
+Nord UI colors with VS Code Dark+ syntax highlighting (green comments, yellow functions, teal
+types), as a theme plugin for [Orca](https://github.com/stablyai/orca). It is a port of the Boreal
+VS Code theme (`jchimp.boreal`).
+
+| Theme | Editor background | UI source |
+|---|---|---|
+| Boreal | `#272a30` | Nord Palette — Nord Aurora |
+| Boreal Darker | `#252932` | Nord Palette — Nord Aurora Darker |
+| Boreal Wave | `#212121` | Nord Wave |
+
+Each variant has an app theme (UI and syntax colors) and a terminal theme (ANSI colors) of the
+same name. The plugin is content only: no code runs in Orca.
+
+## Install
+
+Pick one:
+
+- **Development folder (this machine).** Orca reads the folder in place and reloads when files
+  change. It skips `node_modules/`, `.git/` and `.orca/`.
+
+  ```sh
+  orca plugin dev load .
+  ```
+
+  To remove it: `orca plugin dev unload .`
+
+- **From GitHub** (after the repository is public with a `vX.Y.Z` tag):
+
+  ```sh
+  orca plugin install <owner>/<repo>
+  ```
+
+Do not use `orca plugin install .` on a working copy. A folder install copies everything,
+`node_modules/` included.
+
+Then open **Settings → Appearance**. Pick a Boreal theme, and pick the Boreal terminal theme of
+the same name.
+
+## Build
+
+The theme files in `themes/` and `terminal/` are generated. Do not edit them by hand. The source
+of truth is the Boreal VS Code extension.
+
+Needs Node 23.6 or later (runs TypeScript with no build step) and the Orca CLI.
+
+```sh
+npm install              # TypeScript, for the typecheck only
+npm run check            # check colors against Orca's rules; write nothing
+npm run build            # write themes/ and terminal/
+npm run typecheck
+npm run validate         # Orca's own validator: orca plugin validate .
+```
+
+By default the build reads `../../VSCode-Themes/jchimp.boreal`. To read another location:
+`node tools/build.ts --source <path>`.
+
+### How the build works
+
+| File | What it does |
+|---|---|
+| `tools/build.ts` | Reads the VS Code themes listed in the extension's `package.json`, follows `include`, writes the Orca files. |
+| `tools/vscode-map.ts` | Which VS Code color fills each Orca token. Taken from Orca's own VS Code importer. |
+| `tools/orca-rules.ts` | Orca's dark-theme derivations and contrast rules, mirrored from the Orca source. |
+| `tools/overrides.ts` | The colors changed so that Orca accepts them. Each fix records the original color and why it changed. |
+| `tools/color.ts` | Hex parsing, blending and WCAG contrast. |
+
+The build stops and writes nothing if:
+
+- a color would fail Orca's contrast check (Orca drops such colors at runtime and uses its own),
+- an override no longer matches the VS Code color it replaces, or
+- a theme file is larger than Orca's 16 KiB limit.
+
+### Differences from the VS Code theme
+
+- **Contrast fixes.** Orca needs 4.5:1 for text, 3:1 for syntax colors and git file names, and
+  2:1 for focus rings. A few Boreal colors were moved just far enough to pass, for example
+  secondary text and the regex color. See `tools/overrides.ts` for the full list.
+- **Opaque colors.** Orca needs opaque text and surfaces, so semi-transparent VS Code colors are
+  blended onto the editor background. Borders, diff tints and the selection keep their alpha.
+  Terminal colors are always opaque.
+- **Not carried over.** `semanticTokenColors` (not supported by Orca) and scope selectors with a
+  space, such as `source.css variable` (the official importer drops these too).
+- **Fewer UI colors.** Orca has about 75 UI tokens and VS Code has hundreds, so many VS Code
+  colors (status bar, activity bar, minimap) have no Orca equivalent.
+- **Editor colors from shared tokens.** In Orca's editor, the cursor uses `--ring` (the focus
+  ring color), the current-line highlight uses `--accent` (the hover fill), and line numbers use
+  `--muted-foreground`.
+
+## Credits
+
+- UI colors: [Nord Palette](https://github.com/AvetisDN/nord-palette) by AvetisDN (MIT) and
+  [Nord Wave](https://github.com/DimitrisNL/nord-wave) by Dimitrios Lytras.
+- Syntax colors: Dark+ from
+  [VS Code](https://github.com/microsoft/vscode/tree/main/extensions/theme-defaults) by Microsoft
+  (MIT).
+- Palette: [Nord](https://www.nordtheme.com) by Arctic Ice Studio (MIT).
+- Color mapping and contrast rules: [Orca](https://github.com/stablyai/orca) and
+  [Orca plugins](https://github.com/stablyai/orca-plugins) by Stably.
+
+## License
+
+MIT. See [LICENSE](LICENSE), which includes the third-party notices.

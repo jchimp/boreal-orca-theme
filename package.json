@@ -1,0 +1,21 @@
+{
+  "name": "boreal-orca-theme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Builds the Boreal Orca theme plugin from the Boreal VS Code theme.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=23.6"
+  },
+  "scripts": {
+    "build": "node tools/build.ts",
+    "check": "node tools/build.ts --check",
+    "typecheck": "tsc -p .",
+    "validate": "orca plugin validate ."
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

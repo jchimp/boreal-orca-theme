@@ -1,0 +1,28 @@
+{
+  "manifestVersion": 2,
+  "id": "boreal-theme",
+  "name": "Boreal",
+  "version": "0.1.0",
+  "description": "Nord UI colors with VS Code Dark+ syntax highlighting, in three dark variants with matching terminal colors.",
+  "author": {
+    "name": "Jeremy Champion"
+  },
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.246"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      { "id": "boreal", "title": "Boreal", "path": "themes/boreal.json" },
+      { "id": "boreal-darker", "title": "Boreal Darker", "path": "themes/boreal-darker.json" },
+      { "id": "boreal-wave", "title": "Boreal Wave", "path": "themes/boreal-wave.json" }
+    ],
+    "terminalThemes": [
+      { "id": "boreal", "title": "Boreal", "path": "terminal/boreal.json" },
+      { "id": "boreal-darker", "title": "Boreal Darker", "path": "terminal/boreal-darker.json" },
+      { "id": "boreal-wave", "title": "Boreal Wave", "path": "terminal/boreal-wave.json" }
+    ]
+  },
+  "capabilities": []
+}
