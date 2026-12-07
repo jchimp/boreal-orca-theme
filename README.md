@@ -15,6 +15,20 @@ same name. The plugin is content only: no code runs in Orca.
 
 ## Install
 
+The commands below need the Orca CLI. It comes with the Orca app, but on Windows the installer
+does not add it to PATH. The CLI is in `%LOCALAPPDATA%\Programs\orca\resources\bin`. To add that
+folder to your user PATH, run this in PowerShell, then open a new terminal:
+
+```powershell
+$bin = "$env:LOCALAPPDATA\Programs\orca\resources\bin"
+$userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+if ($userPath -notlike "*$bin*") {
+    [Environment]::SetEnvironmentVariable("Path", "$userPath;$bin", "User")
+}
+```
+
+To check it: `orca --version`.
+
 Pick one:
 
 - **Development folder (this machine).** Orca reads the folder in place and reloads when files
