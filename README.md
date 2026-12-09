@@ -67,8 +67,8 @@ npm run typecheck
 npm run validate         # Orca's own validator: orca plugin validate .
 ```
 
-By default the build reads `../../VSCode-Themes/jchimp.boreal`. To read another location:
-`node tools/build.ts --source <path>`.
+By default the build reads `../boreal-vscode-theme`, a clone of the VS Code theme repo next to
+this one. To read another location: `node tools/build.ts --source <path>`.
 
 ### How the build works
 
