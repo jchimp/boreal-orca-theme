@@ -13,6 +13,9 @@ VS Code theme** ([jchimp/boreal-vscode-theme](https://github.com/jchimp/boreal-v
 Each variant has an app theme (UI and syntax colors) and a terminal theme (ANSI colors) of the
 same name. The plugin is content only: no code runs in Orca.
 
+The plugin also adds a Rust grammar, so `.rs` files get the same colors as in VS Code. See
+[Rust highlighting](#rust-highlighting).
+
 ## Install
 
 The commands below need the Orca CLI. It comes with the Orca app, but on Windows the installer
@@ -104,6 +107,33 @@ The build stops and writes nothing if:
   so focus rings take the cursor color too: teal `#8fbcbb` in Boreal and Boreal Darker, yellow
   `#ebcb8b` in Boreal Wave.
 
+## Rust highlighting
+
+Orca's editor colors Rust with Monaco's basic tokenizer. It knows about eight kinds of token, so
+function names, type names and macros all get the same color, whatever the theme says. This
+plugin adds the TextMate grammar that VS Code uses for Rust. Orca then colors `.rs` files from the
+theme's `tokenColors`, the same as VS Code: functions and macros yellow, types teal, control-flow
+keywords purple.
+
+| File | What it is |
+|---|---|
+| `syntaxes/rust.tmLanguage.json` | Copied unchanged from VS Code 1.148 (`extensions/rust/syntaxes`). VS Code takes it from [dustypomerleau/rust-syntax](https://github.com/dustypomerleau/rust-syntax) at commit `24e041c`. |
+| `syntaxes/rust-language-configuration.json` | Comments, brackets and auto-closing pairs, written in Orca's format. |
+
+To update the grammar, copy the new file from a VS Code install or from rust-syntax. The build
+does not touch `syntaxes/`.
+
+Things to know:
+
+- **All themes.** Orca uses the grammar for every theme while the plugin is enabled, not only
+  for Boreal.
+- **No rust-analyzer colors.** In VS Code, rust-analyzer adds semantic colors on top of the
+  grammar. Orca does not support semantic tokens, so the result matches VS Code with
+  rust-analyzer turned off.
+- **`orca plugin validate` does not check grammars.** It accepts a grammar whose `include` points
+  at a rule that does not exist. When Orca loads such a grammar it rejects every grammar in the
+  plugin, so test a new grammar in Orca before release.
+
 ## Credits
 
 - UI colors: [Nord Palette](https://github.com/AvetisDN/nord-palette) by AvetisDN (MIT) and
@@ -111,6 +141,8 @@ The build stops and writes nothing if:
 - Syntax colors: Dark+ from
   [VS Code](https://github.com/microsoft/vscode/tree/main/extensions/theme-defaults) by Microsoft
   (MIT).
+- Rust grammar: [rust-syntax](https://github.com/dustypomerleau/rust-syntax) by Dustin
+  Pomerleau (MIT), as shipped in VS Code.
 - Palette: [Nord](https://www.nordtheme.com) by Arctic Ice Studio (MIT).
 - Color mapping and contrast rules: [Orca](https://github.com/stablyai/orca) and
   [Orca plugins](https://github.com/stablyai/orca-plugins) by Stably.

@@ -23,7 +23,7 @@ SOFTWARE.
 -------------------------------------------------------------------------------
 Third-party notices
 
-This theme contains color values derived from the following works:
+This plugin contains color values and a grammar derived from the following works:
 
 1. Nord Palette (https://github.com/AvetisDN/nord-palette)
    Used for: UI colors of "Boreal" and "Boreal Darker".
@@ -56,3 +56,9 @@ This theme contains color values derived from the following works:
    By Lovecast Inc. (Stably). The repository has no top-level license file; its
    official plugins are MIT.
    Used for: the VS Code to Orca color mapping table in tools/vscode-map.ts.
+
+7. rust-syntax (https://github.com/dustypomerleau/rust-syntax)
+   Copyright (c) 2020 Dustin Pomerleau
+   Used for: the Rust grammar, syntaxes/rust.tmLanguage.json, copied unchanged
+   from Visual Studio Code (extensions/rust/syntaxes).
+   License: MIT.

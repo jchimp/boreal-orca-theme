@@ -22,6 +22,16 @@
       { "id": "boreal", "title": "Boreal", "path": "terminal/boreal.json" },
       { "id": "boreal-darker", "title": "Boreal Darker", "path": "terminal/boreal-darker.json" },
       { "id": "boreal-wave", "title": "Boreal Wave", "path": "terminal/boreal-wave.json" }
+    ],
+    "syntaxes": [
+      {
+        "id": "rust",
+        "title": "Rust",
+        "scopeName": "source.rust",
+        "path": "syntaxes/rust.tmLanguage.json",
+        "configuration": "syntaxes/rust-language-configuration.json",
+        "extensions": [".rs"]
+      }
     ]
   },
   "capabilities": []
