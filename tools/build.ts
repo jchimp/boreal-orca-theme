@@ -1,6 +1,6 @@
 // Builds the Boreal Orca theme files from the Boreal VS Code extension.
 //
-//   node tools/build.ts [--source <path to jchimp.boreal>] [--check]
+//   node tools/build.ts [--source <path to boreal-vscode-theme>] [--check]
 //
 // Writes themes/<id>.json and terminal/<id>.json. Exits 1, writing nothing, if a color would be
 // dropped by Orca's contrast check or a file breaks Orca's limits. --check runs the checks only.
@@ -16,7 +16,8 @@ import { APP_OVERRIDES, SYNTAX_OVERRIDES } from './overrides.ts'
 import { APP_TOKEN_SOURCES, TERMINAL_SOURCES, TRANSLUCENT_TOKENS } from './vscode-map.ts'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const DEFAULT_SOURCE = path.resolve(ROOT, '..', '..', 'VSCode-Themes', 'jchimp.boreal')
+// The VS Code theme repo, cloned next to this one.
+const DEFAULT_SOURCE = path.resolve(ROOT, '..', 'boreal-vscode-theme')
 // Orca refuses theme files over 16 KiB.
 const MAX_THEME_BYTES = 16 * 1024
 
